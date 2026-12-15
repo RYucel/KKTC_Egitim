@@ -1,6 +1,16 @@
 import { Suspense } from 'react';
-import ExamViewer from '@/components/exam/ExamViewer';
+import dynamic from 'next/dynamic';
 import { readBuildTimeCatalog } from '@/lib/build-catalog';
+
+const ExamViewer = dynamic(() => import('@/components/exam/ExamViewer'), {
+  ssr: false,
+  loading: () => (
+    <div className="min-h-screen flex items-center justify-center text-blue-500 font-bold gap-2">
+      <span className="animate-spin text-3xl">⟳</span>
+      <span>Sınav kitapçığı hazırlanıyor…</span>
+    </div>
+  ),
+});
 
 export function generateStaticParams() {
   return readBuildTimeCatalog().map((e) => ({ examId: e.examId }));

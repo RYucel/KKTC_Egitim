@@ -4,9 +4,18 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import clsx from 'clsx';
+import dynamic from 'next/dynamic';
 import AppShell from '@/components/layout/AppShell';
 import { useProfile } from '@/components/providers/ProfileProvider';
-import PdfQuestionCrop from './PdfQuestionCrop';
+
+const PdfQuestionCrop = dynamic(() => import('./PdfQuestionCrop'), {
+  ssr: false,
+  loading: () => (
+    <div className="h-48 flex items-center justify-center text-blue-500 font-bold text-sm">
+      Kitapçık sorusu yükleniyor…
+    </div>
+  ),
+});
 import { SUBJECTS, SUBJECT_LIST, TOPICS, getTopicName } from '@/lib/curriculum';
 import { generateClientAdaptiveQuiz } from '@/lib/client-quiz-engine';
 import type {
