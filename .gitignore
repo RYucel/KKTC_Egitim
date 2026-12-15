@@ -21,3 +21,9 @@ __pycache__/
 /Matematik-5.-Sinif-*.pdf
 /Fen-ve-Teknoloji-5.-Sinif-*.pdf
 /Sosyal-Bilgiler-5.-Sinif.pdf
+
+# Next.js static web app build outputs
+web/node_modules/
+web/.next/
+web/out/
+web/public/pdf.worker.min.mjs

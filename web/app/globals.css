@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* react-pdf resets */
+.react-pdf__Page__canvas {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.react-pdf__Page {
+  display: block;
+}
+
+/* Smooth page transitions */
+.pdf-container {
+  transition: opacity 0.15s ease;
+}
+
+/* Child-friendly selection indicator pulse */
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); }
+  70%  { box-shadow: 0 0 0 6px rgba(59, 130, 246, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+}
+
+.hotspot-selected {
+  animation: pulse-ring 0.5s ease-out;
+}
